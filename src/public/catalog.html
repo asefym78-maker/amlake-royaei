@@ -573,11 +573,10 @@
                 </div>
                 <div class="card-body">
                     <div class="quick-specs">
-                        ${rooms != null ? `<div class="spec-item"><i class="fas fa-door-open"></i><span>${escapeHTML(rooms)} اتاق</span></div>` : ''}
-                        ${area != null ? `<div class="spec-item"><i class="fas fa-ruler-combined"></i><span>${escapeHTML(area)} متر مربع</span></div>` : ''}
-                        ${deed ? `<div class="spec-item"><i class="fas fa-file-signature"></i><span>${deed}</span></div>` : ''}
+                        ${rooms != null ? `<div class="spec-item"><i class="fas fa-door-open"></i><span>تعداد اتاق‌ها: ${escapeHTML(rooms)} اتاق</span></div>` : ''}
+                        ${area != null ? `<div class="spec-item"><i class="fas fa-ruler-combined"></i><span>مساحت آپارتمان: ${escapeHTML(area)} متر مربع</span></div>` : ''}
+                        ${deed ? `<div class="spec-item"><i class="fas fa-file-signature"></i><span>نوع قباله: ${deed}</span></div>` : ''}
                         ${getField(r, 'landArea') != null && getField(r, 'landArea') !== '' ? `<div class="spec-item"><i class="fas fa-ruler-combined"></i><span>مساحت زمین: ${escapeHTML(getField(r, 'landArea'))} بسوه</span></div>` : ''}
-                        ${getField(r, 'builtArea') != null && getField(r, 'builtArea') !== '' ? `<div class="spec-item"><i class="fas fa-house-chimney"></i><span>مساحت اعمار شده: ${escapeHTML(getField(r, 'builtArea'))} بسوه</span></div>` : ''}
                     </div>
                     <div class="amenities-list">
                         <span class="amenity-tag ${hasAmenity(heating) ? 'amenity-yes' : 'amenity-no'}"><i class="fas ${hasAmenity(heating) ? 'fa-check' : 'fa-times'}"></i> مرکزگرمی: ${hasAmenity(heating) ? 'دارد' : 'ندارد'}</span>
