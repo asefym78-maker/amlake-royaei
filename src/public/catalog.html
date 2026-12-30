@@ -576,7 +576,8 @@
                         ${rooms != null ? `<div class="spec-item"><i class="fas fa-door-open"></i><span>${escapeHTML(rooms)} اتاق</span></div>` : ''}
                         ${area != null ? `<div class="spec-item"><i class="fas fa-ruler-combined"></i><span>${escapeHTML(area)} متر مربع</span></div>` : ''}
                         ${deed ? `<div class="spec-item"><i class="fas fa-file-signature"></i><span>${deed}</span></div>` : ''}
-                        ${getField(r, 'builtArea') ? `<div class="spec-item"><i class="fas fa-house-chimney"></i><span>${escapeHTML(getField(r, 'builtArea'))}</span></div>` : ''}
+                        ${getField(r, 'landArea') != null && getField(r, 'landArea') !== '' ? `<div class="spec-item"><i class="fas fa-ruler-combined"></i><span>مساحت زمین: ${escapeHTML(getField(r, 'landArea'))} بسوه</span></div>` : ''}
+                        ${getField(r, 'builtArea') != null && getField(r, 'builtArea') !== '' ? `<div class="spec-item"><i class="fas fa-house-chimney"></i><span>مساحت اعمار شده: ${escapeHTML(getField(r, 'builtArea'))} بسوه</span></div>` : ''}
                     </div>
                     <div class="amenities-list">
                         <span class="amenity-tag ${hasAmenity(heating) ? 'amenity-yes' : 'amenity-no'}"><i class="fas ${hasAmenity(heating) ? 'fa-check' : 'fa-times'}"></i> مرکزگرمی: ${hasAmenity(heating) ? 'دارد' : 'ندارد'}</span>
@@ -624,8 +625,8 @@
             ['تعداد اتاق‌ها', getField(rec, 'rooms')],
             ['مساحت اپارتمان', getField(rec, 'area') ? `${getField(rec, 'area')} متر مربع` : null],
             ['موقعیت منزل', getField(rec, 'floorPosition')],
-            ['مساحت زمین', getField(rec, 'landArea')],
-            ['مساحت اعمار شده', getField(rec, 'builtArea')],
+            ['مساحت زمین', getField(rec, 'landArea') != null && getField(rec, 'landArea') !== '' ? `${getField(rec, 'landArea')} بسوه` : null],
+            ['برای', getField(rec, 'type')],
             ['نوع قباله', getField(rec, 'deed')],
             ['مرکزگرمی', hasAmenity(getField(rec, 'heating')) ? 'دارد' : 'ندارد'],
             ['لفت (آسانسور)', hasAmenity(getField(rec, 'elevator')) ? 'دارد' : 'ندارد'],
