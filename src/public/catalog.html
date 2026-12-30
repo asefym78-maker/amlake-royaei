@@ -339,6 +339,15 @@
                 <input type="text" id="searchInput" placeholder="مثلاً: خیرخانه، سرک حاجی چمن...">
             </div>
             <div class="filter-group">
+                <label><i class="fas fa-exchange-alt"></i> نوع معامله</label>
+                <select id="typeFilter">
+                    <option value="all">همه موارد</option>
+                    <option value="sale">فروشی</option>
+                    <option value="rent">کرایی</option>
+                    <option value="mortgage">گروی</option>
+                </select>
+            </div>
+            <div class="filter-group">
                 <label><i class="fas fa-door-open"></i> تعداد اتاق‌ها</label>
                 <select id="roomFilter">
                     <option value="all">همه موارد</option>
@@ -517,6 +526,7 @@
         const roomVal = document.getElementById('roomFilter').value;
         const floorVal = document.getElementById('floorFilter').value;
         const priceVal = document.getElementById('priceFilter').value;
+        const typeVal = document.getElementById('typeFilter').value;
 
         state.filtered = state.all.filter(r => {
             const f = r.fields || {};
@@ -531,6 +541,11 @@
 
             const price = Number(getField(r, 'price'));
             if (priceVal !== 'all' && (isNaN(price) || price > Number(priceVal))) return false;
+
+            const type = String(getField(r, 'type') || '').trim();
+            if (typeVal === 'sale' && !/فروشی|فروش|sale|sell/i.test(type)) return false;
+            if (typeVal === 'rent' && !/کرایی|کرایه|اجاره|rent/i.test(type)) return false;
+            if (typeVal === 'mortgage' && !/گروی|گرو|mortgage|pledge/i.test(type)) return false;
 
             return true;
         });
@@ -752,6 +767,7 @@
     document.getElementById('roomFilter').addEventListener('change', applyFilters);
     document.getElementById('floorFilter').addEventListener('change', applyFilters);
     document.getElementById('priceFilter').addEventListener('change', applyFilters);
+    document.getElementById('typeFilter').addEventListener('change', applyFilters);
 
     /* ---------- شروع ---------- */
     loadProperties();
