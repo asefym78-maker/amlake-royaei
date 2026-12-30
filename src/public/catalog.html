@@ -573,7 +573,14 @@
             const deed = escapeHTML(getField(r, 'deed') || '');
             const status = getField(r, 'status') || 'موجود';
             const img = getImageURL(r, 'image');
-            const waMsg = encodeURIComponent(getField(r, 'whatsappMessage') || `سلام، در مورد ${title} سوال داشتم.`);
+            const baseWaMsg =
+                getField(r, 'whatsappMessage') ||
+                `سلام، در مورد ${title} سوال داشتم.`;
+
+            const waMsg = encodeURIComponent(
+                `${baseWaMsg}\nموقعیت: ${location || 'ثبت نشده'}`
+            );
+
             const waLink = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`;
             const videoURL = String(getField(r, 'videoURL') || '').trim();
             const statusText = String(status).trim().toLowerCase();
