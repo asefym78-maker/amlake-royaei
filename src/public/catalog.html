@@ -119,15 +119,23 @@
             padding: 1.25rem; color: white; position: relative;
         }
         .badge-status {
-            position: absolute; top: 12px; left: 12px; background: var(--success);
-            color: white; padding: 3px 10px; border-radius: 50px; font-size: 0.72rem; font-weight: 700;
+            position: absolute; top: 12px; left: 12px;
+            padding: 3px 11px; border-radius: 50px; font-size: 0.72rem;
+            font-weight: 800; border: 1px solid transparent;
         }
-        .badge-status.sold { background: #dc2626; }
+        .badge-status.available { background: #dcfce7; color: #166534; border-color: #86efac; }
+        .badge-status.unavailable, .badge-status.sold { background: #fee2e2; color: #991b1b; border-color: #fca5a5; }
+        .badge-status.review { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+        .badge-status.default { background: #e2e8f0; color: #334155; border-color: #cbd5e1; }
         .badge-type {
-            display: inline-block; background: rgba(212, 175, 55, 0.2);
-            border: 1px solid var(--primary-gold); color: var(--primary-gold);
-            padding: 2px 10px; border-radius: 6px; font-size: 0.75rem; margin-bottom: 0.5rem; font-weight: 600;
+            display: inline-block; padding: 2px 11px; border-radius: 6px;
+            font-size: 0.75rem; margin-bottom: 0.5rem; font-weight: 800;
+            border: 1px solid transparent;
         }
+        .badge-type.sale { background: #d1fae5; color: #065f46; border-color: #6ee7b7; }
+        .badge-type.rent { background: #dbeafe; color: #1e40af; border-color: #93c5fd; }
+        .badge-type.mortgage { background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; }
+        .badge-type.default { background: #fef3c7; color: #854d0e; border-color: #fcd34d; }
         .card-banner h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.5; color: #fff; }
         .card-location { font-size: 0.82rem; color: #cbd5e1; display: flex; align-items: center; gap: 6px; }
 
@@ -555,7 +563,21 @@
             const img = getImageURL(r, 'image');
             const waMsg = encodeURIComponent(getField(r, 'whatsappMessage') || `سلام، در مورد ${title} سوال داشتم.`);
             const waLink = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`;
-            const isSold = /فروخته|sold/i.test(String(status));
+            const statusText = String(status).trim().toLowerCase();
+            const isSold = /فروخته|sold/i.test(statusText);
+            const statusClass = isSold || /ناموجود|غیر موجود|unavailable|not available/i.test(statusText)
+                ? 'unavailable'
+                : /در حال بررسی|درحال بررسی|بررسی|pending|under review/i.test(statusText)
+                    ? 'review'
+                    : /موجود|available/i.test(statusText)
+                        ? 'available' : 'default';
+            const typeText = String(getField(r, 'type') || '').trim().toLowerCase();
+            const typeClass = /فروشی|فروش|sale|sell/i.test(typeText)
+                ? 'sale'
+                : /کرایی|کرایه|اجاره|rent/i.test(typeText)
+                    ? 'rent'
+                    : /گروی|گرو|mortgage|pledge/i.test(typeText)
+                        ? 'mortgage' : 'default';
 
             const heating = getField(r, 'heating');
             const elevator = getField(r, 'elevator');
@@ -571,8 +593,8 @@
                     }
                 </div>
                 <div class="card-banner">
-                    <span class="badge-status ${isSold ? 'sold' : ''}">${escapeHTML(status)}</span>
-                    ${type ? `<span class="badge-type">${type}</span>` : ''}
+                    <span class="badge-status ${statusClass}">${escapeHTML(status)}</span>
+                    ${type ? `<span class="badge-type ${typeClass}">${type}</span>` : ''}
                     <h4>${title}</h4>
                     ${location ? `<div class="card-location"><i class="fas fa-map-marker-alt" style="color: var(--primary-gold);"></i> ${location}</div>` : ''}
                 </div>
