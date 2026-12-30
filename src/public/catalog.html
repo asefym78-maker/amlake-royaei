@@ -574,7 +574,7 @@
                 <div class="card-body">
                     <div class="quick-specs">
                         ${rooms != null ? `<div class="spec-item"><i class="fas fa-door-open"></i><span>تعداد اتاق‌ها: ${escapeHTML(rooms)} اتاق</span></div>` : ''}
-                        ${area != null ? `<div class="spec-item"><i class="fas fa-ruler-combined"></i><span>مساحت(متر مربع): ${escapeHTML(area)}</span></div>` : ''}
+                        ${area != null && area !== '' ? `<div class="spec-item"><i class="fas fa-ruler-combined"></i><span>مساحت: ${escapeHTML(area)}</span></div>` : ''}
                         ${deed ? `<div class="spec-item"><i class="fas fa-file-signature"></i><span>نوع قباله: ${deed}</span></div>` : ''}
                         ${type ? `<div class="spec-item"><i class="fas fa-tag"></i><span>${type}</span></div>` : ''}
                     </div>
@@ -644,7 +644,7 @@
             ${desc ? `<div class="desc-box">${escapeHTML(desc)}</div>` : ''}
             <h4 style="margin-bottom: 1rem; color: var(--royal-blue);"><i class="fas fa-info-circle" style="color:var(--primary-gold)"></i> مشخصات کامل</h4>
             <div class="full-specs-grid">
-                ${specs.map(([k, v]) => `<div class="full-spec-box"><span class="val">${escapeHTML(k)}: ${escapeHTML(v)}</span></div>`).join('')}
+                ${specs.map(([k, v]) => `<div class="full-spec-box"><span class="label">${escapeHTML(k)}</span><span class="val">${escapeHTML(v)}</span></div>`).join('')}
             </div>
             ${special ? `<h4 style="margin-bottom: 0.75rem; color: var(--royal-blue);"><i class="fas fa-star" style="color:var(--primary-gold)"></i> ویژگی‌های خاص</h4><p style="background: #fffbeb; border: 1px solid #fde68a; padding: 12px 15px; border-radius: 8px; color: #92400e; font-weight: 600;">${escapeHTML(special)}</p>` : ''}
         `;
