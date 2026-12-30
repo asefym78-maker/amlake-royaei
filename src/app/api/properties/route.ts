@@ -41,7 +41,7 @@ export async function GET() {
           location: value(fields, "موقعیت"),
           price: value(fields, "قیمت (دالر)"),
           rooms: value(fields, "تعداد اتاق‌ها"),
-          area: value(fields, "مساحت اپارتمان (متر مربع)"),
+          area: value(fields, "مساحت(متر مربع)"),
           deed: value(fields, "نوع قباله"),
           floorPosition: value(fields, "منزل اپارتمان"),
           landArea: value(fields, "مساحت زمین (بسوه)"),
