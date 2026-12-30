@@ -558,12 +558,7 @@
             return true;
         });
 
-        // مرتب‌سازی: ویژه‌ها اول، سپس جدیدترین‌ها
-        state.filtered.sort((a, b) => {
-            const fa = getField(a, 'featured') ? 1 : 0;
-            const fb = getField(b, 'featured') ? 1 : 0;
-            return fb - fa;
-        });
+        // حفظ ترتیب اصلی دریافت‌شده از Airtable؛ فیلترها فقط موارد نامرتبط را حذف می‌کنند.
 
         render();
     }
