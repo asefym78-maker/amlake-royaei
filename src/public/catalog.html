@@ -381,7 +381,6 @@
     <main class="catalog-container">
         <div class="section-title">
             <h3><i class="fas fa-home"></i> املاک ثبت شده</h3>
-            <span class="results-count" id="resultsCount">در حال بارگذاری...</span>
         </div>
 
         <div class="property-grid" id="propertyGrid">
@@ -486,7 +485,6 @@
         } catch (err) {
             console.error('Property catalog request failed', err);
             grid.innerHTML = `<div class="state-box error"><i class="fas fa-triangle-exclamation"></i> دریافت معلومات املاک ناموفق بود. لطفاً چند لحظه بعد دوباره تلاش کنید.</div>`;
-            document.getElementById('resultsCount').textContent = 'خطا';
         }
     }
 
@@ -573,7 +571,6 @@
     /* ---------- رندر کارت‌ها ---------- */
     function render() {
         const grid = document.getElementById('propertyGrid');
-        const countEl = document.getElementById('resultsCount');
         const list = state.filtered;
 
         if (!list.length) {
@@ -582,11 +579,9 @@
                     <i class="fas fa-house-circle-xmark"></i>
                     هنوز ملکی با این مشخصات ثبت نشده است.
                 </div>`;
-            countEl.textContent = 'نمایش 0 ملک';
             return;
         }
 
-        countEl.textContent = `نمایش ${list.length} ملک`;
 
         grid.innerHTML = list.map(r => {
             const title = escapeHTML(getField(r, 'title') || 'ملک بدون عنوان');
