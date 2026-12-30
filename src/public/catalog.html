@@ -3,6 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0a2e5c">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
     <title>املاک رویایی | فهرست املاک کابل</title>
     <meta name="description" content="فهرست به‌روز املاک و آپارتمان‌های فروشی املاک رویایی؛ جزئیات، تصاویر و ارتباط مستقیم برای بازدید." />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
@@ -458,7 +462,7 @@
     async function loadProperties() {
         const grid = document.getElementById('propertyGrid');
         try {
-            const res = await fetch('/api/properties', { cache: 'no-store' });
+            const res = await fetch('/api/properties');
             const data = await res.json();
             if (!res.ok) throw new Error(data.error || 'دریافت معلومات ناموفق بود.');
             state.all = Array.isArray(data.records) ? data.records : [];
@@ -563,7 +567,7 @@
 
         countEl.textContent = `نمایش ${list.length} ملک`;
 
-        grid.innerHTML = list.map(r => {
+        grid.innerHTML = list.map((r, index) => {
             const title = escapeHTML(getField(r, 'title') || 'ملک بدون عنوان');
             const type = escapeHTML(getField(r, 'type') || '');
             const location = escapeHTML(getField(r, 'location') || '');
@@ -601,7 +605,7 @@
             <div class="property-card" data-id="${escapeHTML(r.id)}">
                 <div class="card-image">
                     ${img
-                        ? `<img src="${escapeHTML(img)}" alt="${title}" loading="lazy">`
+                        ? `<img src="${escapeHTML(img)}" alt="${title}" decoding="async" ${index === 0 ? 'loading="eager" fetchpriority="high"' : 'loading="lazy" fetchpriority="low'}>`
                         : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748b;font-weight:600;font-size:0.8rem;"><i class="fas fa-image" style="font-size:1.5rem;margin-left:6px;"></i> عکس آپارتمان</div>`
                     }
                 </div>
@@ -684,8 +688,8 @@
         const waLink = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`;
 
         document.getElementById('modalBody').innerHTML = `
-            ${mainImage ? `<img src="${escapeHTML(mainImage)}" class="modal-image" alt="${escapeHTML(getField(rec, 'title') || '')}">` : ''}
-            ${extraImages.length ? `<div class="modal-gallery">${extraImages.map(u => `<img src="${escapeHTML(u)}" onclick="document.querySelector('.modal-image').src='${escapeHTML(u)}'" alt="">`).join('')}</div>` : ''}
+            ${mainImage ? `<img src="${escapeHTML(mainImage)}" class="modal-image" alt="${escapeHTML(getField(rec, 'title') || '')}" decoding="async">` : ''}
+            ${extraImages.length ? `<div class="modal-gallery">${extraImages.map(u => `<img src="${escapeHTML(u)}" loading="lazy" decoding="async" onclick="document.querySelector('.modal-image').src='${escapeHTML(u)}'" alt="">`).join('')}</div>` : ''}
             ${desc ? `<div class="desc-box">${escapeHTML(desc)}</div>` : ''}
             <h4 style="margin-bottom: 1rem; color: var(--royal-blue);"><i class="fas fa-info-circle" style="color:var(--primary-gold)"></i> مشخصات کامل</h4>
             <div class="full-specs-grid">
