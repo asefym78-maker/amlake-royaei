@@ -37,7 +37,7 @@ export async function GET() {
         id,
         fields: {
           title: value(fields, "Name"),
-          type: "آپارتمان",
+          type: selectValue(fields["برای"]),
           location: value(fields, "موقعیت"),
           price: value(fields, "قیمت (دالر)"),
           rooms: value(fields, "تعداد اتاق‌ها"),
