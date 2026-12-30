@@ -622,7 +622,7 @@
         const videoURL = getField(rec, 'videoURL') || '';
 
         const specs = [
-            ['تعداد اتاق‌ها', getField(rec, 'rooms')],
+            ['تعداد اتاق‌ها', getField(rec, 'rooms') != null && getField(rec, 'rooms') !== '' ? `${getField(rec, 'rooms')} اتاق` : null],
             ['مساحت اپارتمان', getField(rec, 'area') ? `${getField(rec, 'area')} متر مربع` : null],
             ['موقعیت منزل', getField(rec, 'floorPosition')],
             ['مساحت زمین', getField(rec, 'landArea') != null && getField(rec, 'landArea') !== '' ? `${getField(rec, 'landArea')} بسوه` : null],
@@ -645,7 +645,7 @@
             ${desc ? `<div class="desc-box">${escapeHTML(desc)}</div>` : ''}
             <h4 style="margin-bottom: 1rem; color: var(--royal-blue);"><i class="fas fa-info-circle" style="color:var(--primary-gold)"></i> مشخصات کامل</h4>
             <div class="full-specs-grid">
-                ${specs.map(([k, v]) => `<div class="full-spec-box"><span class="label">${escapeHTML(k)}</span><span class="val">${escapeHTML(v)}</span></div>`).join('')}
+                ${specs.map(([k, v]) => `<div class="full-spec-box"><span class="val">${escapeHTML(k)}: ${escapeHTML(v)}</span></div>`).join('')}
             </div>
             ${special ? `<h4 style="margin-bottom: 0.75rem; color: var(--royal-blue);"><i class="fas fa-star" style="color:var(--primary-gold)"></i> ویژگی‌های خاص</h4><p style="background: #fffbeb; border: 1px solid #fde68a; padding: 12px 15px; border-radius: 8px; color: #92400e; font-weight: 600;">${escapeHTML(special)}</p>` : ''}
         `;
