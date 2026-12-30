@@ -50,7 +50,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     const title = String(property.fields.title || "ملک");
     const description = propertyDescription(property.fields);
-    const canonical = `/property/${encodeURIComponent(id)}`;
+    const canonical = `${SITE_URL}/property/${encodeURIComponent(id)}`;
     const images = imageUrls(property.fields);
 
     return {
