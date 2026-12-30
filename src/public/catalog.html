@@ -6,6 +6,33 @@
     <title>املاک رویایی | فهرست املاک کابل</title>
     <meta name="description" content="فهرست به‌روز املاک و آپارتمان‌های فروشی املاک رویایی؛ جزئیات، تصاویر و ارتباط مستقیم برای بازدید." />
     <link rel="canonical" href="https://amlakeroyaei.com/" />
+    <meta property="og:site_name" content="املاک رویایی" />
+    <meta property="og:title" content="املاک رویایی | فهرست املاک کابل" />
+    <meta property="og:description" content="فهرست به‌روز آپارتمان‌ها و املاک فروشی، کرایی و گروی در کابل؛ مشاهده مشخصات و ارتباط مستقیم با املاک رویایی." />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="املاک رویایی | فهرست املاک کابل" />
+    <meta name="twitter:description" content="فهرست به‌روز آپارتمان‌ها و املاک در کابل؛ مشخصات و ارتباط مستقیم برای بازدید." />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "RealEstateAgent",
+      "name": "املاک رویایی",
+      "alternateName": "Amlake Royaei",
+      "url": "https://amlakeroyaei.com/",
+      "logo": "https://amlakeroyaei.com/logo.webp",
+      "telephone": "+93790938703",
+      "description": "فهرست املاک و آپارتمان‌های فروشی، کرایی و گروی در کابل.",
+      "areaServed": {
+        "@type": "City",
+        "name": "Kabul",
+        "containedInPlace": {
+          "@type": "Country",
+          "name": "Afghanistan"
+        }
+      }
+    }
+    </script>
     <meta property="og:url" content="https://amlakeroyaei.com/" />
     <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -639,7 +666,7 @@
                 <div class="card-banner">
                     <span class="badge-status ${statusClass}">${escapeHTML(status)}</span>
                     ${type ? `<span class="badge-type ${typeClass}">${type}</span>` : ''}
-                    <h4>${title}</h4>
+                    <h4><a href="/property/${encodeURIComponent(r.id)}" style="color: inherit; text-decoration: none;">${title}</a></h4>
                     ${location ? `<div class="card-location"><i class="fas fa-map-marker-alt" style="color: var(--primary-gold);"></i> ${location}</div>` : ''}
                 </div>
                 <div class="card-price">
