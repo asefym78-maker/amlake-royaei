@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>املاک رویایی | فهرست املاک کابل</title>
+    <meta name="description" content="فهرست به‌روز املاک و آپارتمان‌های فروشی املاک رویایی؛ جزئیات، تصاویر و ارتباط مستقیم برای بازدید." />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* ===== پالت هماهنگ با لوگو ===== */
+            --primary-gold: #d4af37;
+            --secondary-gold: #b8860b;
+            --royal-blue: #0a2e5c;
+            --light-blue: #1e4d8c;
+            --bg-light: #f8f9fa;
+            --card-bg: #ffffff;
+            /* رنگ متن‌ها بر اساس پالت لوگو */
+            --text-dark: #0a2e5c;        /* آبی سلطنتی برای متن اصلی */
+            --text-body: #1e3a5f;        /* آبی تیره ملایم برای متن بدنه */
+            --text-muted: #5b6b82;       /* خاکستری-آبی برای متن ثانویه */
+            --text-gold: #b8860b;        /* طلایی تیره برای تاکید */
+            --success: #10b981;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Vazirmatn', sans-serif; }
+        body { background-color: var(--bg-light); color: var(--text-body); line-height: 1.6; }
+
+        header {
+            background: linear-gradient(135deg, var(--royal-blue) 0%, #061b38 100%);
+            color: white; padding: 1rem 5%; position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15); border-bottom: 3px solid var(--primary-gold);
+        }
+        .nav-container {
+            max-width: 1300px; margin: 0 auto; display: flex;
+            justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+        }
+        .brand { display: flex; align-items: center; gap: 15px; }
+        .brand img {
+            width: 68px; height: 68px; border-radius: 50%;
+            border: 2px solid var(--primary-gold); object-fit: contain; background: white; padding: 3px;
+        }
+        .brand-text h1 {
+            font-size: 1.5rem; font-weight: 800;
+            background: linear-gradient(to left, #fff, var(--primary-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+        .brand-text p { font-size: 0.85rem; color: var(--primary-gold); font-weight: 500; }
+
+        .hero {
+            background: linear-gradient(rgba(10, 46, 92, 0.92), rgba(10, 46, 92, 0.95)), url('hero.png') center/cover;
+            color: white; padding: 3.5rem 5%; text-align: center; border-bottom: 4px solid var(--primary-gold);
+        }
+        .hero h2 { font-size: 2rem; margin-bottom: 1rem; color: var(--primary-gold); }
+        .hero p { font-size: 1.05rem; color: #e2e8f0; }
+
+        .filter-section { max-width: 1300px; margin: -1.8rem auto 2rem; padding: 0 5%; position: relative; z-index: 10; }
+        .filter-box {
+            background: var(--card-bg); padding: 1.5rem; border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;
+            border: 1px solid rgba(212, 175, 55, 0.35);
+        }
+        .filter-group label { display: block; font-size: 0.85rem; font-weight: 600; color: var(--royal-blue); margin-bottom: 0.4rem; }
+        .filter-group input, .filter-group select {
+            width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1;
+            border-radius: 8px; font-family: inherit; font-size: 0.95rem;
+            color: var(--text-body); background: #fff;
+        }
+        .filter-group input:focus, .filter-group select:focus {
+            outline: none; border-color: var(--primary-gold);
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.15);
+        }
+
+        .catalog-container { max-width: 1300px; margin: 0 auto 4rem; padding: 0 5%; }
+        .section-title {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 0.75rem;
+        }
+        .section-title h3 { color: var(--royal-blue); font-size: 1.4rem; display: flex; align-items: center; gap: 10px; }
+        .section-title h3 i { color: var(--primary-gold); }
+        .results-count {
+            font-size: 0.9rem; color: var(--royal-blue); background: #e2e8f0;
+            padding: 4px 14px; border-radius: 20px; font-weight: 700;
+        }
+
+        /* ===== دو کارت پهلوی هم در همه سایزها ===== */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.25rem;
+        }
+        .property-card {
+            background: var(--card-bg); border-radius: 16px; overflow: hidden;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.07); transition: all 0.3s ease;
+            border: 1px solid #e2e8f0; display: flex; flex-direction: column;
+            min-width: 0;
+        }
+        .property-card:hover { transform: translateY(-6px); box-shadow: 0 15px 35px rgba(10, 46, 92, 0.15); border-color: var(--primary-gold); }
+
+        /* عکس با نسبت 16:10 */
+        .card-image {
+            width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+            background: #e2e8f0; border-bottom: 3px solid var(--primary-gold);
+        }
+        .card-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; display: block; }
+        .property-card:hover .card-image img { transform: scale(1.06); }
+
+        .card-banner {
+            background: linear-gradient(135deg, var(--royal-blue), var(--light-blue));
+            padding: 1.25rem; color: white; position: relative;
+        }
+        .badge-status {
+            position: absolute; top: 12px; left: 12px; background: var(--success);
+            color: white; padding: 3px 10px; border-radius: 50px; font-size: 0.72rem; font-weight: 700;
+        }
+        .badge-status.sold { background: #dc2626; }
+        .badge-type {
+            display: inline-block; background: rgba(212, 175, 55, 0.2);
+            border: 1px solid var(--primary-gold); color: var(--primary-gold);
+            padding: 2px 10px; border-radius: 6px; font-size: 0.75rem; margin-bottom: 0.5rem; font-weight: 600;
+        }
+        .card-banner h4 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.4rem; line-height: 1.5; color: #fff; }
+        .card-location { font-size: 0.82rem; color: #cbd5e1; display: flex; align-items: center; gap: 6px; }
+
+        .card-price {
+            background: #f8fafc; padding: 0.9rem 1.25rem; display: flex;
+            justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0;
+        }
+        .price-label { font-size: 0.82rem; color: var(--text-muted); }
+        .price-value { font-size: 1.3rem; font-weight: 900; color: var(--royal-blue); direction: ltr; }
+
+        .card-body { padding: 1.25rem; flex-grow: 1; }
+        .quick-specs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.6rem; margin-bottom: 1.1rem; }
+        .spec-item {
+            display: flex; align-items: center; gap: 6px; font-size: 0.82rem;
+            color: var(--text-body); background: #f1f5f9; padding: 7px 9px; border-radius: 8px;
+            min-width: 0;
+        }
+        .spec-item i { color: var(--primary-gold); width: 16px; text-align: center; flex-shrink: 0; }
+        .spec-item span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .amenities-list { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 0.5rem; }
+        .amenity-tag { font-size: 0.72rem; padding: 4px 9px; border-radius: 6px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
+        .amenity-yes { background: #dcfce7; color: #166534; }
+        .amenity-no { background: #fee2e2; color: #991b1b; }
+
+        .card-footer { padding: 0.9rem 1.25rem; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; gap: 8px; }
+        .btn-details {
+            flex: 1; background: var(--royal-blue); color: white; border: none; padding: 9px;
+            border-radius: 8px; font-family: inherit; font-weight: 600; font-size: 0.82rem; cursor: pointer;
+            display: flex; justify-content: center; align-items: center; gap: 5px;
+        }
+        .btn-details:hover { background: var(--light-blue); }
+        .btn-whatsapp {
+            background: #25D366; color: white; text-decoration: none; padding: 9px 12px;
+            border-radius: 8px; font-weight: 600; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; gap: 5px;
+        }
+        .btn-whatsapp:hover { background: #128C7E; }
+
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.7); backdrop-filter: blur(4px);
+            display: none; justify-content: center; align-items: center; z-index: 2000; padding: 1rem;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal-content {
+            background: white; width: 100%; max-width: 850px; max-height: 90vh;
+            border-radius: 16px; overflow-y: auto; border-top: 5px solid var(--primary-gold);
+        }
+        .modal-header {
+            background: linear-gradient(135deg, var(--royal-blue), var(--light-blue));
+            color: white; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: flex-start;
+        }
+        .modal-header h3 { font-size: 1.25rem; color: var(--primary-gold); }
+        .close-modal {
+            background: rgba(255,255,255,0.2); border: none; color: white;
+            width: 36px; height: 36px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;
+            flex-shrink: 0;
+        }
+        .modal-body { padding: 2rem; }
+        .modal-image { width: 100%; max-height: 300px; object-fit: cover; border-radius: 12px; margin-bottom: 1rem; border: 2px solid var(--primary-gold); }
+        .modal-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 0.5rem; margin-bottom: 1.5rem; }
+        .modal-gallery img { width: 100%; height: 70px; object-fit: cover; border-radius: 8px; border: 2px solid #e2e8f0; cursor: pointer; }
+        .modal-gallery img:hover { border-color: var(--primary-gold); }
+        .desc-box {
+            background: #f8fafc; border-right: 4px solid var(--primary-gold);
+            padding: 1.25rem; border-radius: 8px; margin-bottom: 1.5rem;
+            white-space: pre-line; font-size: 0.95rem; color: var(--text-body);
+        }
+        .full-specs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+        .full-spec-box {
+            background: #fff; border: 1px solid #e2e8f0; padding: 0.85rem 1rem;
+            border-radius: 10px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .full-spec-box .label { color: var(--text-muted); font-size: 0.9rem; }
+        .full-spec-box .val { font-weight: 700; color: var(--royal-blue); }
+        .modal-footer {
+            padding: 1.5rem 2rem; background: #f1f5f9; border-top: 1px solid #e2e8f0;
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;
+        }
+        .modal-price { font-size: 1.6rem; font-weight: 900; color: var(--royal-blue); }
+        .modal-actions { display: flex; gap: 10px; }
+        .btn-video {
+            background: #1877F2; color: white; text-decoration: none; padding: 12px 20px;
+            border-radius: 8px; font-weight: 600; display: flex; align-items: center; gap: 8px;
+        }
+
+        /* ===== حالت‌های لودینگ / خطا / خالی ===== */
+        .state-box {
+            grid-column: 1 / -1; text-align: center; padding: 3rem 1rem;
+            background: #fff; border-radius: 16px; border: 2px dashed #cbd5e1;
+            color: var(--text-muted); font-weight: 600;
+        }
+        .state-box i { font-size: 2.5rem; color: var(--primary-gold); margin-bottom: 0.75rem; display: block; }
+        .state-box.error { border-color: #fca5a5; color: #991b1b; }
+        .state-box.error i { color: #dc2626; }
+        .spinner {
+            width: 42px; height: 42px; border: 4px solid #e2e8f0;
+            border-top-color: var(--primary-gold); border-radius: 50%;
+            margin: 0 auto 0.75rem; animation: spin 0.9s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .floating-wa {
+            position: fixed; bottom: 25px; left: 25px; background: #25D366; color: white;
+            width: 58px; height: 58px; border-radius: 50%; display: flex;
+            justify-content: center; align-items: center; font-size: 1.9rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5); z-index: 999; text-decoration: none;
+        }
+
+        footer {
+            background: var(--royal-blue); color: white; text-align: center;
+            padding: 2.5rem 5%; border-top: 4px solid var(--primary-gold);
+        }
+        footer p { color: #cbd5e1; font-size: 0.9rem; margin-top: 0.4rem; }
+
+        @media (max-width: 768px) {
+            header { padding: 0.75rem 4%; }
+            .brand img { width: 52px; height: 52px; }
+            .brand-text h1 { font-size: 1.05rem; }
+            .brand-text p { font-size: 0.68rem; }
+            .hero { padding: 2.25rem 4%; }
+            .hero h2 { font-size: 1.35rem; }
+            .hero p { font-size: 0.9rem; }
+            .filter-section { padding: 0 4%; margin-bottom: 1.5rem; }
+            .filter-box { padding: 1rem; gap: 0.75rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+            .catalog-container { padding: 0 4%; }
+            .section-title h3 { font-size: 1.1rem; }
+
+            .property-grid { gap: 0.75rem; }
+            .property-card { border-radius: 12px; }
+            .card-banner { padding: 0.85rem; }
+            .badge-status { top: 8px; left: 8px; font-size: 0.6rem; padding: 2px 7px; }
+            .badge-type { font-size: 0.62rem; padding: 1px 7px; margin-bottom: 0.35rem; }
+            .card-banner h4 { font-size: 0.82rem; margin-bottom: 0.25rem; line-height: 1.4; }
+            .card-location { font-size: 0.66rem; gap: 4px; }
+            .card-price { padding: 0.6rem 0.85rem; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
+            .price-label { font-size: 0.66rem; }
+            .price-value { font-size: 0.98rem; }
+            .card-body { padding: 0.85rem; }
+            .quick-specs { gap: 0.35rem; margin-bottom: 0.75rem; }
+            .spec-item { font-size: 0.66rem; padding: 5px 6px; gap: 4px; border-radius: 6px; }
+            .spec-item i { width: 12px; font-size: 0.65rem; }
+            .amenity-tag { font-size: 0.6rem; padding: 3px 6px; gap: 3px; }
+            .card-footer { padding: 0.6rem 0.85rem; gap: 5px; flex-direction: column; }
+            .btn-details, .btn-whatsapp { font-size: 0.68rem; padding: 7px 6px; gap: 4px; border-radius: 6px; }
+            .floating-wa { width: 50px; height: 50px; font-size: 1.6rem; bottom: 16px; left: 16px; }
+
+            .modal-header { padding: 1rem 1.25rem; }
+            .modal-header h3 { font-size: 1.05rem; }
+            .modal-body { padding: 1.25rem; }
+            .modal-footer { flex-direction: column; align-items: stretch; text-align: center; padding: 1.25rem; }
+            .modal-actions { flex-direction: column; }
+        }
+
+        @media (max-width: 380px) {
+            .property-grid { gap: 0.5rem; }
+            .card-banner h4 { font-size: 0.75rem; }
+            .spec-item { font-size: 0.6rem; padding: 4px 5px; }
+            .amenity-tag { font-size: 0.56rem; padding: 2px 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <div class="brand">
+                <img src="logo.png" alt="املاک رویایی" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><circle cx=%2250%22 cy=%2250%22 r=%2248%22 fill=%22%230a2e5c%22 stroke=%22%23d4af37%22 stroke-width=%224%22/><path d=%22M25 55 L50 30 L75 55 L75 75 L25 75 Z%22 fill=%22%23d4af37%22/><rect x=%2245%22 y=%2255%22 width=%2210%22 height=%2220%22 fill=%22%230a2e5c%22/><circle cx=%2250%22 cy=%2245%22 r=%225%22 fill=%22%231e4d8c%22/></svg>'">
+                <div class="brand-text">
+                    <h1>املاک رویایی | Amlake Royaei</h1>
+                    <p>اعتماد شما، اعتبار ما؛ آینده‌ای مطمئن در معاملات املاک.</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h2>لست آپارتمانهای فروشی</h2>
+            <p>جهت ثبت آپارتمانهای تان با ما تماس بگیرید</p>
+        </div>
+    </section>
+
+    <section class="filter-section">
+        <div class="filter-box">
+            <div class="filter-group">
+                <label><i class="fas fa-search"></i> جستجو بر اساس نام یا موقعیت</label>
+                <input type="text" id="searchInput" placeholder="مثلاً: خیرخانه، سرک حاجی چمن...">
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-door-open"></i> تعداد اتاق‌ها</label>
+                <select id="roomFilter">
+                    <option value="all">همه موارد</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-layer-group"></i> موقعیت منزل</label>
+                <select id="floorFilter">
+                    <option value="all">همه منازل</option>
+                </select>
+            </div>
+            <div class="filter-group">
+                <label><i class="fas fa-money-bill-wave"></i> حداکثر قیمت (دالر)</label>
+                <select id="priceFilter">
+                    <option value="all">بدون محدودیت</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
+    <main class="catalog-container">
+        <div class="section-title">
+            <h3><i class="fas fa-home"></i> املاک ثبت شده</h3>
+            <span class="results-count" id="resultsCount">در حال بارگذاری...</span>
+        </div>
+
+        <div class="property-grid" id="propertyGrid">
+            <div class="state-box">
+                <div class="spinner"></div>
+                در حال دریافت اطلاعات از سرور...
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="propertyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div>
+                    <h3 id="modalTitle">—</h3>
+                    <p style="font-size: 0.9rem; color: #cbd5e1;"><i class="fas fa-map-marker-alt"></i> <span id="modalLocation">—</span></p>
+                </div>
+                <button class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+            <div class="modal-footer">
+                <div>
+                    <span style="font-size: 0.85rem; color: var(--text-muted); display: block;">قیمت فروش:</span>
+                    <span class="modal-price" dir="ltr" id="modalPrice">—</span>
+                </div>
+                <div class="modal-actions" id="modalActions"></div>
+            </div>
+        </div>
+    </div>
+
+    <a href="https://wa.me/93790938703" target="_blank" class="floating-wa" id="floatingWA">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <h4 style="color: var(--primary-gold); font-size: 1.2rem;">املاک رویایی | Amlake Royaei</h4>
+        <p>شماره تماس و واتساپ: <span dir="ltr" style="font-weight:700; color:white;">+93 790 938 703</span></p>
+    </footer>
+
+    <script>
+    /* =========================================================
+       CONFIG — ChatGPT: این بخش را با اطلاعات Airtable پر کن
+       ========================================================= */
+    const CONFIG = {
+        WHATSAPP_NUMBER: "93790938703",
+        FIELDS: {
+            title: "title", type: "type", location: "location", price: "price",
+            rooms: "rooms", area: "area", deed: "deed", floorPosition: "floorPosition",
+            landArea: "landArea", builtArea: "builtArea", heating: "heating",
+            elevator: "elevator", parking: "parking", sweetWater: "sweetWater",
+            direction: "direction", status: "status", description: "description",
+            specialFeatures: "specialFeatures", image: "image", gallery: "gallery",
+            videoURL: "videoURL", whatsappMessage: "whatsappMessage", featured: "featured"
+        }
+    };
+
+    const state = { all: [], filtered: [] };
+
+    /* ---------- ابزارها ---------- */
+    function escapeHTML(str) {
+        if (str == null) return '';
+        return String(str)
+            .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+    function formatPrice(n) {
+        if (n == null || n === '') return '—';
+        const amount = Number(String(n).replace(/[^0-9.-]/g, ''));
+        return Number.isFinite(amount) ? '$' + amount.toLocaleString('en-US') : escapeHTML(n);
+    }
+    function hasAmenity(v) {
+        if (v == null || v === '') return false;
+        return !/^(ندارد|خیر|no|false|0)$/i.test(String(v).trim());
+    }
+    function getField(rec, key) {
+        const name = CONFIG.FIELDS[key];
+        return rec.fields ? rec.fields[name] : undefined;
+    }
+    function getImageURL(rec, key, index = 0) {
+        const att = getField(rec, key);
+        if (!Array.isArray(att) || !att.length) return '';
+        const item = att[index] || att[0];
+        return (item && (item.thumbnails?.large?.url || item.url)) || '';
+    }
+    function getAllImages(rec, key) {
+        const att = getField(rec, key);
+        if (!Array.isArray(att)) return [];
+        return att.map(a => a.thumbnails?.large?.url || a.url).filter(Boolean);
+    }
+
+    /* ---------- دریافت داده از Airtable ---------- */
+    async function loadProperties() {
+        const grid = document.getElementById('propertyGrid');
+        try {
+            const res = await fetch('/api/properties', { cache: 'no-store' });
+            const data = await res.json();
+            if (!res.ok) throw new Error(data.error || 'دریافت معلومات ناموفق بود.');
+            state.all = Array.isArray(data.records) ? data.records : [];
+            buildFilterOptions();
+            applyFilters();
+        } catch (err) {
+            console.error('Property catalog request failed', err);
+            grid.innerHTML = `<div class="state-box error"><i class="fas fa-triangle-exclamation"></i> دریافت معلومات املاک ناموفق بود. لطفاً چند لحظه بعد دوباره تلاش کنید.</div>`;
+            document.getElementById('resultsCount').textContent = 'خطا';
+        }
+    }
+
+    /* ---------- ساخت گزینه‌های فیلتر از داده‌ها ---------- */
+    function buildFilterOptions() {
+        const roomsSet = new Set();
+        const floorsSet = new Set();
+        const pricesSet = new Set();
+
+        state.all.forEach(r => {
+            const rooms = getField(r, 'rooms');
+            if (rooms != null) roomsSet.add(String(rooms));
+            const fp = getField(r, 'floorPosition');
+            if (fp) floorsSet.add(String(fp));
+            const price = Number(getField(r, 'price'));
+            if (!isNaN(price) && price > 0) pricesSet.add(price);
+        });
+
+        const roomFilter = document.getElementById('roomFilter');
+        roomFilter.innerHTML = '<option value="all">همه موارد</option>';
+        [...roomsSet].sort((a,b)=>Number(a)-Number(b)).forEach(v => {
+            const o = document.createElement('option');
+            o.value = v; o.textContent = `${v} اتاقه`;
+            roomFilter.appendChild(o);
+        });
+
+        const floorFilter = document.getElementById('floorFilter');
+        floorFilter.innerHTML = '<option value="all">همه منازل</option>';
+        [...floorsSet].forEach(v => {
+            const o = document.createElement('option');
+            o.value = v; o.textContent = v;
+            floorFilter.appendChild(o);
+        });
+
+        const priceFilter = document.getElementById('priceFilter');
+        priceFilter.innerHTML = '<option value="all">بدون محدودیت</option>';
+        [...pricesSet].sort((a,b)=>a-b).forEach(v => {
+            const o = document.createElement('option');
+            o.value = v; o.textContent = `تا ${v.toLocaleString('en-US')} دالر`;
+            priceFilter.appendChild(o);
+        });
+    }
+
+    /* ---------- اعمال فیلترها ---------- */
+    function applyFilters() {
+        const q = document.getElementById('searchInput').value.toLowerCase().trim();
+        const roomVal = document.getElementById('roomFilter').value;
+        const floorVal = document.getElementById('floorFilter').value;
+        const priceVal = document.getElementById('priceFilter').value;
+
+        state.filtered = state.all.filter(r => {
+            const f = r.fields || {};
+            const hay = Object.values(f).filter(v => typeof v === 'string').join(' ').toLowerCase();
+            if (q && !hay.includes(q)) return false;
+
+            const rooms = getField(r, 'rooms');
+            if (roomVal !== 'all' && String(rooms) !== roomVal) return false;
+
+            const fp = getField(r, 'floorPosition');
+            if (floorVal !== 'all' && String(fp) !== floorVal) return false;
+
+            const price = Number(getField(r, 'price'));
+            if (priceVal !== 'all' && (isNaN(price) || price > Number(priceVal))) return false;
+
+            return true;
+        });
+
+        // مرتب‌سازی: ویژه‌ها اول، سپس جدیدترین‌ها
+        state.filtered.sort((a, b) => {
+            const fa = getField(a, 'featured') ? 1 : 0;
+            const fb = getField(b, 'featured') ? 1 : 0;
+            return fb - fa;
+        });
+
+        render();
+    }
+
+    /* ---------- رندر کارت‌ها ---------- */
+    function render() {
+        const grid = document.getElementById('propertyGrid');
+        const countEl = document.getElementById('resultsCount');
+        const list = state.filtered;
+
+        if (!list.length) {
+            grid.innerHTML = `
+                <div class="state-box">
+                    <i class="fas fa-house-circle-xmark"></i>
+                    هنوز ملکی با این مشخصات ثبت نشده است.
+                </div>`;
+            countEl.textContent = 'نمایش 0 ملک';
+            return;
+        }
+
+        countEl.textContent = `نمایش ${list.length} ملک`;
+
+        grid.innerHTML = list.map(r => {
+            const title = escapeHTML(getField(r, 'title') || 'ملک بدون عنوان');
+            const type = escapeHTML(getField(r, 'type') || '');
+            const location = escapeHTML(getField(r, 'location') || '');
+            const price = formatPrice(getField(r, 'price'));
+            const rooms = getField(r, 'rooms');
+            const area = getField(r, 'area');
+            const deed = escapeHTML(getField(r, 'deed') || '');
+            const status = getField(r, 'status') || 'موجود';
+            const img = getImageURL(r, 'image');
+            const waMsg = encodeURIComponent(getField(r, 'whatsappMessage') || `سلام، در مورد ${title} سوال داشتم.`);
+            const waLink = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`;
+            const isSold = /فروخته|sold/i.test(String(status));
+
+            const heating = getField(r, 'heating');
+            const elevator = getField(r, 'elevator');
+            const parking = getField(r, 'parking');
+            const sweetWater = getField(r, 'sweetWater');
+
+            return `
+            <div class="property-card" data-id="${escapeHTML(r.id)}">
+                <div class="card-image">
+                    ${img
+                        ? `<img src="${escapeHTML(img)}" alt="${title}" loading="lazy">`
+                        : `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748b;font-weight:600;font-size:0.8rem;"><i class="fas fa-image" style="font-size:1.5rem;margin-left:6px;"></i> عکس آپارتمان</div>`
+                    }
+                </div>
+                <div class="card-banner">
+                    <span class="badge-status ${isSold ? 'sold' : ''}">${escapeHTML(status)}</span>
+                    ${type ? `<span class="badge-type">${type}</span>` : ''}
+                    <h4>${title}</h4>
+                    ${location ? `<div class="card-location"><i class="fas fa-map-marker-alt" style="color: var(--primary-gold);"></i> ${location}</div>` : ''}
+                </div>
+                <div class="card-price">
+                    <span class="price-label">قیمت:</span>
+                    <span class="price-value">${price}</span>
+                </div>
+                <div class="card-body">
+                    <div class="quick-specs">
+                        ${rooms != null ? `<div class="spec-item"><i class="fas fa-door-open"></i><span>${escapeHTML(rooms)} اتاق</span></div>` : ''}
+                        ${area != null ? `<div class="spec-item"><i class="fas fa-ruler-combined"></i><span>${escapeHTML(area)} متر مربع</span></div>` : ''}
+                        ${deed ? `<div class="spec-item"><i class="fas fa-file-signature"></i><span>${deed}</span></div>` : ''}
+                        ${getField(r, 'builtArea') ? `<div class="spec-item"><i class="fas fa-house-chimney"></i><span>${escapeHTML(getField(r, 'builtArea'))}</span></div>` : ''}
+                    </div>
+                    <div class="amenities-list">
+                        <span class="amenity-tag ${hasAmenity(heating) ? 'amenity-yes' : 'amenity-no'}"><i class="fas ${hasAmenity(heating) ? 'fa-check' : 'fa-times'}"></i> مرکزگرمی: ${hasAmenity(heating) ? 'دارد' : 'ندارد'}</span>
+                        <span class="amenity-tag ${hasAmenity(sweetWater) ? 'amenity-yes' : 'amenity-no'}"><i class="fas ${hasAmenity(sweetWater) ? 'fa-check' : 'fa-times'}"></i> آب شیرین: ${hasAmenity(sweetWater) ? 'دارد' : 'ندارد'}</span>
+                        <span class="amenity-tag ${hasAmenity(parking) ? 'amenity-yes' : 'amenity-no'}"><i class="fas ${hasAmenity(parking) ? 'fa-check' : 'fa-times'}"></i> پارکینگ: ${hasAmenity(parking) ? 'دارد' : 'ندارد'}</span>
+                        <span class="amenity-tag ${hasAmenity(elevator) ? 'amenity-yes' : 'amenity-no'}"><i class="fas ${hasAmenity(elevator) ? 'fa-check' : 'fa-times'}"></i> لفت: ${hasAmenity(elevator) ? 'دارد' : 'ندارد'}</span>
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <button class="btn-details" onclick="openModal('${escapeHTML(r.id)}')">
+                        <i class="fas fa-eye"></i> جزئیات کامل
+                    </button>
+                    <a href="${waLink}" target="_blank" class="btn-whatsapp">
+                        <i class="fab fa-whatsapp"></i> واتساپ
+                    </a>
+                </div>
+            </div>`;
+        }).join('');
+    }
+
+    /* ---------- مودال ---------- */
+    let modalOpen = false;
+    let historyPushed = false;
+
+    function openModal(recordId) {
+        const rec = state.all.find(r => r.id === recordId);
+        if (!rec) return;
+
+        const f = rec.fields || {};
+        document.getElementById('modalTitle').textContent = getField(rec, 'title') || 'ملک';
+        document.getElementById('modalLocation').textContent = getField(rec, 'location') || '';
+        document.getElementById('modalPrice').textContent = formatPrice(getField(rec, 'price'));
+
+        const images = getAllImages(rec, 'image');
+        const gallery = getAllImages(rec, 'gallery');
+        const allImages = [...new Set([...images, ...gallery])];
+        const mainImage = allImages[0] || '';
+        const extraImages = allImages.slice(1);
+
+        const desc = getField(rec, 'description') || '';
+        const special = getField(rec, 'specialFeatures') || '';
+        const videoURL = getField(rec, 'videoURL') || '';
+
+        const specs = [
+            ['تعداد اتاق‌ها', getField(rec, 'rooms')],
+            ['مساحت اپارتمان', getField(rec, 'area') ? `${getField(rec, 'area')} متر مربع` : null],
+            ['موقعیت منزل', getField(rec, 'floorPosition')],
+            ['مساحت زمین', getField(rec, 'landArea')],
+            ['مساحت اعمار شده', getField(rec, 'builtArea')],
+            ['نوع قباله', getField(rec, 'deed')],
+            ['مرکزگرمی', hasAmenity(getField(rec, 'heating')) ? 'دارد' : 'ندارد'],
+            ['لفت (آسانسور)', hasAmenity(getField(rec, 'elevator')) ? 'دارد' : 'ندارد'],
+            ['پارکینگ', hasAmenity(getField(rec, 'parking')) ? 'دارد' : 'ندارد'],
+            ['آب شیرین', hasAmenity(getField(rec, 'sweetWater')) ? 'دارد' : 'ندارد'],
+            ['نمره / جهت', getField(rec, 'direction')],   // ← فقط در مودال نمایش داده می‌شود
+            ['وضعیت فعلی', getField(rec, 'status')]
+        ].filter(([, v]) => v != null && v !== '');
+
+        const waMsg = encodeURIComponent(getField(rec, 'whatsappMessage') || `سلام، برای بازدید از ${getField(rec, 'title') || 'ملک'} درخواست هماهنگی دارم.`);
+        const waLink = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`;
+
+        document.getElementById('modalBody').innerHTML = `
+            ${mainImage ? `<img src="${escapeHTML(mainImage)}" class="modal-image" alt="${escapeHTML(getField(rec, 'title') || '')}">` : ''}
+            ${extraImages.length ? `<div class="modal-gallery">${extraImages.map(u => `<img src="${escapeHTML(u)}" onclick="document.querySelector('.modal-image').src='${escapeHTML(u)}'" alt="">`).join('')}</div>` : ''}
+            ${desc ? `<div class="desc-box">${escapeHTML(desc)}</div>` : ''}
+            <h4 style="margin-bottom: 1rem; color: var(--royal-blue);"><i class="fas fa-info-circle" style="color:var(--primary-gold)"></i> مشخصات کامل</h4>
+            <div class="full-specs-grid">
+                ${specs.map(([k, v]) => `<div class="full-spec-box"><span class="label">${escapeHTML(k)}</span><span class="val">${escapeHTML(v)}</span></div>`).join('')}
+            </div>
+            ${special ? `<h4 style="margin-bottom: 0.75rem; color: var(--royal-blue);"><i class="fas fa-star" style="color:var(--primary-gold)"></i> ویژگی‌های خاص</h4><p style="background: #fffbeb; border: 1px solid #fde68a; padding: 12px 15px; border-radius: 8px; color: #92400e; font-weight: 600;">${escapeHTML(special)}</p>` : ''}
+        `;
+
+        document.getElementById('modalActions').innerHTML = `
+            ${videoURL ? `<a href="${escapeHTML(videoURL)}" target="_blank" class="btn-video"><i class="fab fa-facebook"></i> مشاهده ویدیو</a>` : ''}
+            <a href="${waLink}" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> هماهنگی بازدید</a>
+        `;
+
+        const modal = document.getElementById('propertyModal');
+        if (!modalOpen) {
+            modalOpen = true;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            history.pushState({ modal: true }, '', '#property');
+            historyPushed = true;
+        }
+    }
+
+    function closeModal(skipHistory) {
+        if (!modalOpen) return;
+        modalOpen = false;
+        document.getElementById('propertyModal').classList.remove('active');
+        document.body.style.overflow = '';
+        if (!skipHistory && historyPushed) {
+            historyPushed = false;
+            history.back();
+        }
+    }
+
+    window.addEventListener('popstate', function() {
+        if (modalOpen) {
+            historyPushed = false;
+            modalOpen = false;
+            document.getElementById('propertyModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+    });
+
+    document.getElementById('propertyModal').addEventListener('click', function(e) {
+        if (e.target === this) closeModal();
+    });
+
+    /* ---------- رویدادهای فیلتر ---------- */
+    document.getElementById('searchInput').addEventListener('input', applyFilters);
+    document.getElementById('roomFilter').addEventListener('change', applyFilters);
+    document.getElementById('floorFilter').addEventListener('change', applyFilters);
+    document.getElementById('priceFilter').addEventListener('change', applyFilters);
+
+    /* ---------- شروع ---------- */
+    loadProperties();
+    </script>
+</body>
+</html>
