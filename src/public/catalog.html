@@ -172,6 +172,18 @@
             border-radius: 8px; font-weight: 600; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; gap: 5px;
         }
         .btn-whatsapp:hover { background: #128C7E; }
+        .btn-card-video {
+            flex: 1; background: #1877F2; color: white; text-decoration: none;
+            padding: 9px 10px; border-radius: 8px; font-weight: 700;
+            font-size: 0.82rem; display: flex; align-items: center;
+            justify-content: center; gap: 5px; white-space: nowrap;
+        }
+        .btn-card-video:hover { background: #125ec4; }
+        .card-footer > .btn-details, .card-footer > .btn-whatsapp { flex: 1; min-width: 0; }
+        @media (max-width: 420px) {
+            .card-footer { padding: 0.75rem; gap: 6px; }
+            .card-footer > a, .card-footer > button { padding: 9px 5px; font-size: 0.72rem; }
+        }
 
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
@@ -563,6 +575,7 @@
             const img = getImageURL(r, 'image');
             const waMsg = encodeURIComponent(getField(r, 'whatsappMessage') || `سلام، در مورد ${title} سوال داشتم.`);
             const waLink = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`;
+            const videoURL = String(getField(r, 'videoURL') || '').trim();
             const statusText = String(status).trim().toLowerCase();
             const isSold = /فروخته|sold/i.test(statusText);
             const statusClass = isSold || /ناموجود|غیر موجود|unavailable|not available/i.test(statusText)
@@ -620,9 +633,10 @@
                     <button class="btn-details" onclick="openModal('${escapeHTML(r.id)}')">
                         <i class="fas fa-eye"></i> جزئیات کامل
                     </button>
-                    <a href="${waLink}" target="_blank" class="btn-whatsapp">
+                    <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp">
                         <i class="fab fa-whatsapp"></i> واتساپ
                     </a>
+                    ${videoURL ? `<a href="${escapeHTML(videoURL)}" target="_blank" rel="noopener noreferrer" class="btn-card-video"><i class="fas fa-play-circle"></i> مشاهده ویدیو</a>` : ''}
                 </div>
             </div>`;
         }).join('');
