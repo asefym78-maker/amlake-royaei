@@ -19,6 +19,8 @@ export async function GET() {
     do {
       const url = new URL(`https://api.airtable.com/v0/${base}/${encodeURIComponent(table)}`);
       url.searchParams.set("pageSize", "100");
+      // Use the Airtable Grid view so the catalog follows its manually arranged row order.
+      url.searchParams.set("view", "viwT9E1eAfflMtfeO");
       if (offset) url.searchParams.set("offset", offset);
       const response = await fetch(url, {
         headers: { Authorization: `Bearer ${token}` },
