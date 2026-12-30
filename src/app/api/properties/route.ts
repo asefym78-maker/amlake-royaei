@@ -64,7 +64,10 @@ export async function GET() {
     });
 
     return Response.json({ records: publicRecords }, {
-      headers: { "Cache-Control": "no-store, max-age=0", "X-Content-Type-Options": "nosniff" },
+      headers: {
+        "Cache-Control": "public, s-maxage=30, stale-while-revalidate=120",
+        "X-Content-Type-Options": "nosniff",
+      },
     });
   } catch (error) {
     console.error("Airtable catalog error", error);
