@@ -84,11 +84,12 @@
             padding: 4px 14px; border-radius: 20px; font-weight: 700;
         }
 
-        /* ===== دو کارت پهلوی هم در همه سایزها ===== */
+        /* ===== یک کارت در هر ردیف برای خوانایی بهتر ===== */
         .property-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: minmax(0, 900px);
+            justify-content: center;
+            gap: 1.5rem;
         }
         .property-card {
             background: var(--card-bg); border-radius: 16px; overflow: hidden;
@@ -247,23 +248,23 @@
             .catalog-container { padding: 0 4%; }
             .section-title h3 { font-size: 1.1rem; }
 
-            .property-grid { gap: 0.75rem; }
-            .property-card { border-radius: 12px; }
-            .card-banner { padding: 0.85rem; }
-            .badge-status { top: 8px; left: 8px; font-size: 0.6rem; padding: 2px 7px; }
-            .badge-type { font-size: 0.62rem; padding: 1px 7px; margin-bottom: 0.35rem; }
-            .card-banner h4 { font-size: 0.82rem; margin-bottom: 0.25rem; line-height: 1.4; }
-            .card-location { font-size: 0.66rem; gap: 4px; }
-            .card-price { padding: 0.6rem 0.85rem; flex-direction: column; align-items: flex-start; gap: 0.15rem; }
-            .price-label { font-size: 0.66rem; }
-            .price-value { font-size: 0.98rem; }
-            .card-body { padding: 0.85rem; }
-            .quick-specs { gap: 0.35rem; margin-bottom: 0.75rem; }
-            .spec-item { font-size: 0.66rem; padding: 5px 6px; gap: 4px; border-radius: 6px; }
-            .spec-item i { width: 12px; font-size: 0.65rem; }
-            .amenity-tag { font-size: 0.6rem; padding: 3px 6px; gap: 3px; }
-            .card-footer { padding: 0.6rem 0.85rem; gap: 5px; flex-direction: column; }
-            .btn-details, .btn-whatsapp { font-size: 0.68rem; padding: 7px 6px; gap: 4px; border-radius: 6px; }
+            .property-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+            .property-card { border-radius: 14px; }
+            .card-banner { padding: 1rem 1.1rem; }
+            .badge-status { top: 10px; left: 10px; font-size: 0.72rem; padding: 3px 9px; }
+            .badge-type { font-size: 0.72rem; padding: 2px 9px; margin-bottom: 0.4rem; }
+            .card-banner h4 { font-size: 1.05rem; margin-bottom: 0.35rem; line-height: 1.5; }
+            .card-location { font-size: 0.85rem; gap: 5px; }
+            .card-price { padding: 0.8rem 1.1rem; flex-direction: row; align-items: center; gap: 0.5rem; }
+            .price-label { font-size: 0.82rem; }
+            .price-value { font-size: 1.2rem; }
+            .card-body { padding: 1.1rem; }
+            .quick-specs { gap: 0.5rem; margin-bottom: 0.9rem; }
+            .spec-item { font-size: 0.85rem; padding: 8px 10px; gap: 6px; border-radius: 8px; }
+            .spec-item i { width: 16px; font-size: 0.85rem; }
+            .amenity-tag { font-size: 0.75rem; padding: 5px 9px; gap: 4px; }
+            .card-footer { padding: 0.85rem 1.1rem; gap: 8px; flex-direction: row; }
+            .btn-details, .btn-whatsapp { font-size: 0.85rem; padding: 10px 12px; gap: 6px; border-radius: 8px; }
             .floating-wa { width: 50px; height: 50px; font-size: 1.6rem; bottom: 16px; left: 16px; }
 
             .modal-header { padding: 1rem 1.25rem; }
@@ -274,10 +275,10 @@
         }
 
         @media (max-width: 380px) {
-            .property-grid { gap: 0.5rem; }
-            .card-banner h4 { font-size: 0.75rem; }
-            .spec-item { font-size: 0.6rem; padding: 4px 5px; }
-            .amenity-tag { font-size: 0.56rem; padding: 2px 5px; }
+            .property-grid { gap: 0.75rem; }
+            .card-banner h4 { font-size: 0.98rem; }
+            .spec-item { font-size: 0.78rem; padding: 7px 8px; }
+            .amenity-tag { font-size: 0.7rem; padding: 4px 7px; }
         }
     </style>
 </head>
