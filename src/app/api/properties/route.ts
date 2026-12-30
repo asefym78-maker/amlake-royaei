@@ -1,62 +1,73 @@
 export const dynamic = "force-dynamic";
+export const runtime = "nodejs";
 
 type AirtableRecord = { id: string; fields?: Record<string, any> };
+const value = (fields: Record<string, any>, key: string) => fields[key] ?? "";
+const selectValue = (v: any) => v && typeof v === "object" && "name" in v ? v.name : v ?? "";
 
 export async function GET() {
   const token = process.env.AIRTABLE_PAT;
   const base = process.env.AIRTABLE_BASE_ID;
   const table = process.env.AIRTABLE_TABLE_ID;
   if (!token || !base || !table) {
-    return Response.json({ properties: [], error: "تنظیمات اتصال به Airtable کامل نیست." }, { status: 503 });
+    return Response.json({ error: "تنظیمات اتصال به دیتابیس کامل نیست." }, { status: 503 });
   }
 
   try {
     const records: AirtableRecord[] = [];
     let offset: string | undefined;
     do {
-      const url = new URL("https://api.airtable.com/v0/" + base + "/" + encodeURIComponent(table));
+      const url = new URL(`https://api.airtable.com/v0/${base}/${encodeURIComponent(table)}`);
       url.searchParams.set("pageSize", "100");
       if (offset) url.searchParams.set("offset", offset);
-      const res = await fetch(url.toString(), {
-        headers: { Authorization: "Bearer " + token },
+      const response = await fetch(url, {
+        headers: { Authorization: `Bearer ${token}` },
         cache: "no-store",
+        signal: AbortSignal.timeout(20000),
       });
-      if (!res.ok) throw new Error("Airtable request failed: " + res.status);
-      const data = await res.json();
-      records.push(...(data.records || []));
+      if (!response.ok) throw new Error(`Airtable returned ${response.status}`);
+      const data = await response.json();
+      records.push(...(data.records ?? []));
       offset = data.offset;
     } while (offset);
 
-    const properties = records.map(({ id, fields = {} }) => {
-      const attachments = Array.isArray(fields["Attachments"]) ? fields["Attachments"] : [];
+    const publicRecords = records.map(({ id, fields = {} }) => {
+      const attachments = Array.isArray(fields.Attachments) ? fields.Attachments : [];
       return {
         id,
-        name: fields["Name"] || "",
-        location: fields["موقعیت"] || "",
-        address: fields["موقعیت"] || "",
-        price: fields["قیمت (دالر)"] || "",
-        rooms: fields["تعداد اتاق‌ها"] ?? "",
-        area: fields["مساحت اپارتمان (متر مربع)"] ?? "",
-        status: fields["وضعیت"] || "",
-        phone: fields["شماره تماس (واتساپ)"] || "",
-        images: attachments.map((file: { url?: string }) => file.url).filter(Boolean),
-        video: fields["لینک ویدیو"] || "",
-        features: fields["ویژگی‌های خاص"] || "",
-        deed: fields["نوع قباله"] || "",
-        floor: fields["منزل اپارتمان"] || "",
-        buildingUnits: fields["منازل مجموعی ساختمان"] ?? "",
-        landArea: fields["مساحت زمین (بسوه)"] ?? "",
-        builtArea: fields["مساحت اعمار شده (بسوه)"] ?? "",
-        parking: fields["پارکینگ"]?.name || fields["پارکینگ"] || "",
-        lift: fields["لفت"]?.name || fields["لفت"] || "",
-        heating: fields["مرکزگرمی"]?.name || fields["مرکزگرمی"] || "",
-        water: fields["آب شیرین"]?.name || fields["آب شیرین"] || "",
-        number: fields["نمره"] || "",
-        notes: fields["Notes"] || "",
+        fields: {
+          title: value(fields, "Name"),
+          type: "آپارتمان",
+          location: value(fields, "موقعیت"),
+          price: value(fields, "قیمت (دالر)"),
+          rooms: value(fields, "تعداد اتاق‌ها"),
+          area: value(fields, "مساحت اپارتمان (متر مربع)"),
+          deed: value(fields, "نوع قباله"),
+          floorPosition: value(fields, "منزل اپارتمان"),
+          landArea: value(fields, "مساحت زمین (بسوه)"),
+          builtArea: value(fields, "مساحت اعمار شده (بسوه)"),
+          heating: selectValue(fields["مرکزگرمی"]),
+          elevator: selectValue(fields["لفت"]),
+          parking: selectValue(fields["پارکینگ"]),
+          sweetWater: selectValue(fields["آب شیرین"]),
+          direction: value(fields, "نمره"),
+          status: value(fields, "وضعیت"),
+          description: value(fields, "توضیحات"),
+          specialFeatures: value(fields, "ویژگی‌های خاص"),
+          image: attachments,
+          gallery: [],
+          videoURL: value(fields, "لینک ویدیو"),
+          whatsappMessage: `سلام، درباره ${value(fields, "Name") || "این ملک"} معلومات بیشتر می‌خواهم.`,
+          featured: false,
+        },
       };
     });
-    return Response.json({ properties }, { headers: { "Cache-Control": "no-store" } });
-  } catch {
-    return Response.json({ properties: [], error: "دریافت معلومات از Airtable ناموفق بود. تنظیمات دسترسی را بررسی کنید." }, { status: 502 });
+
+    return Response.json({ records: publicRecords }, {
+      headers: { "Cache-Control": "no-store, max-age=0", "X-Content-Type-Options": "nosniff" },
+    });
+  } catch (error) {
+    console.error("Airtable catalog error", error);
+    return Response.json({ error: "ارتباط با دیتابیس املاک برقرار نشد." }, { status: 502 });
   }
 }
