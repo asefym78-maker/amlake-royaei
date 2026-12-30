@@ -577,8 +577,15 @@
                 getField(r, 'whatsappMessage') ||
                 `سلام، در مورد ${title} سوال داشتم.`;
 
+            const formattedWaMsg = baseWaMsg.replace(
+                /\s*معلومات بیشتر می‌خواهم\.\s*$/,
+                ` موقعیت: ${location || 'ثبت نشده'}\nمعلومات بیشتر می‌خواهم.`
+            );
+
             const waMsg = encodeURIComponent(
-                `${baseWaMsg}\nموقعیت: ${location || 'ثبت نشده'}`
+                formattedWaMsg === baseWaMsg
+                    ? `${baseWaMsg} موقعیت: ${location || 'ثبت نشده'}`
+                    : formattedWaMsg
             );
 
             const waLink = `https://wa.me/${CONFIG.WHATSAPP_NUMBER}?text=${waMsg}`;
