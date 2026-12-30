@@ -452,7 +452,7 @@
             if (rooms != null) roomsSet.add(String(rooms));
             const fp = getField(r, 'floorPosition');
             if (fp) floorsSet.add(String(fp));
-            const price = Number(getField(r, 'price'));
+            const price = Number(String(getField(r, 'price') ?? '').replace(/[^0-9.-]/g, ''));
             if (!isNaN(price) && price > 0) pricesSet.add(price);
         });
 
