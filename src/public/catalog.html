@@ -579,8 +579,8 @@
             const fp = getField(r, 'floorPosition');
             if (floorVal !== 'all' && String(fp) !== floorVal) return false;
 
-            const price = Number(getField(r, 'price'));
-            if (priceVal !== 'all' && (isNaN(price) || price > Number(priceVal))) return false;
+            const price = Number(String(getField(r, 'price') ?? '').replace(/[^0-9.-]/g, ''));
+            if (priceVal !== 'all' && (!Number.isFinite(price) || price > Number(priceVal))) return false;
 
             const type = String(getField(r, 'type') || '').trim();
             if (typeVal === 'sale' && !/فروشی|فروش|sale|sell/i.test(type)) return false;
