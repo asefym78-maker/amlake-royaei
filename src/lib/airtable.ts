@@ -70,7 +70,7 @@ export const getPublicProperties = cache(async () => {
         image: attachments,
         gallery: [],
         videoURL: value(fields, "لینک ویدیو"),
-        whatsappMessage: `سلام، درباره ${value(fields, "Name") || "این ملک"} موقعیت: ${value(fields, "موقعیت") || "ثبت‌نشده"} معلومات بیشتر می‌خواهم.`,
+        whatsappMessage: `سلام، درباره ${value(fields, "Name") || "این ملک"} معلومات بیشتر می‌خواهم.`,
         featured: false,
       },
     };
