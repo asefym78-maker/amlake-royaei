@@ -30,7 +30,7 @@ export const getPublicProperties = cache(async () => {
 
     const response = await fetch(url, {
       headers: { Authorization: `Bearer ${token}` },
-      cache: "no-store",
+      next: { revalidate: 60 },
       signal: AbortSignal.timeout(20000),
     });
 
@@ -54,7 +54,7 @@ export const getPublicProperties = cache(async () => {
         location: value(fields, "موقعیت"),
         price: value(fields, "قیمت (دالر)"),
         rooms: value(fields, "تعداد اتاق‌ها"),
-        area: value(fields, "مساحت(متر مربع)"),
+        area: value(fields, "مساحت اپارتمان (متر مربع)") || value(fields, "مساحت(متر مربع)"),
         deed: value(fields, "نوع قباله"),
         floorPosition: value(fields, "منزل اپارتمان"),
         landArea: value(fields, "مساحت زمین (بسوه)"),
@@ -70,7 +70,7 @@ export const getPublicProperties = cache(async () => {
         image: attachments,
         gallery: [],
         videoURL: value(fields, "لینک ویدیو"),
-        whatsappMessage: `سلام، درباره ${value(fields, "Name") || "این ملک"} معلومات بیشتر می‌خواهم.`,
+        whatsappMessage: `سلام، درباره ${value(fields, "Name") || "این ملک"} موقعیت: ${value(fields, "موقعیت") || "ثبت‌نشده"} معلومات بیشتر می‌خواهم.`,
         featured: false,
       },
     };
