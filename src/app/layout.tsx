@@ -6,9 +6,9 @@ export const metadata: Metadata = {
   title: "املاک رویایی | کاتالوگ املاک",
   description: "فهرست آنلاین املاک موجود املاک رویایی",
   icons: {
-    icon: [{ url: "/logo.webp", type: "image/webp" }],
-    shortcut: [{ url: "/logo.webp", type: "image/webp" }],
-    apple: [{ url: "/logo.webp", type: "image/webp" }],
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    shortcut: [{ url: "/favicon.png", type: "image/png" }],
+    apple: [{ url: "/favicon.png", type: "image/png" }],
   },
 };
 
